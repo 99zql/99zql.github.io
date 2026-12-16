@@ -20,8 +20,8 @@ const CONFIG = {
   ],
   "tracks": [
     {
-      "title": "Cigarettes Out The Window",
-      "artist": "TV Girl",
+      "title": "hectares",
+      "artist": "PARYLEAK",
       "file": "assets/audio/cigarettes-out-the-window.mp3",
       "cover": "assets/images/cigarettes-out-the-window.webp",
       "color": "#e82d91"
