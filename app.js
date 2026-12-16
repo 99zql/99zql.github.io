@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id);
 const ICON_PLAY = `<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M240 128a15.74 15.74 0 0 1-7.6 13.51L88.32 229.65a16 16 0 0 1-16.2.3A15.86 15.86 0 0 1 64 216.13V39.87a15.86 15.86 0 0 1 8.12-13.82a16 16 0 0 1 16.2.3l144.08 88.14A15.74 15.74 0 0 1 240 128"/></svg>`;
 const ICON_PAUSE = `<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M216 48v160a16 16 0 0 1-16 16h-40a16 16 0 0 1-16-16V48a16 16 0 0 1 16-16h40a16 16 0 0 1 16 16M96 32H56a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h40a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16"/></svg>`;
 
-const { name, github, discord, tabs, about, experiences, tracks, media: MEDIA } = CONFIG;
+const { name, github, discord, tabs, about, experiences, tracks } = CONFIG;
 
 const element = (tag, text, className) => {
   const e = document.createElement(tag);
@@ -228,13 +228,13 @@ island.tabIndex = 0;
 
 const viewer = $("viewer");
 
-MEDIA.forEach((src, i) => {
+function addMedia(src, i) {
   const video = /\.(mp4|webm|mov)$/i.test(src);
   const tile = document.createElement("button");
   const media = document.createElement(video ? "video" : "img");
   tile.className = "tile";
   tile.style.setProperty("--ph", [240, 170, 290, 200, 160, 260][i % 6] + "px");
-  tile.textContent = src;
+  tile.textContent = decodeURIComponent(src);
   const show = () => {
     tile.classList.add("loaded");
     tile.replaceChildren(media);
@@ -262,7 +262,20 @@ MEDIA.forEach((src, i) => {
     viewer.showModal();
   };
   $("grid").append(tile);
-});
+}
+
+const emptyGallery = text => $("grid").replaceWith(element("p", text, "empty"));
+
+fetch(`https://api.github.com/repos/${github}/${github}.github.io/contents/midias`)
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(files => {
+    const found = files
+      .filter(f => f.type === "file" && /\.(jpe?g|png|webp|gif|avif|mp4|webm|mov)$/i.test(f.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    if (!found.length) return emptyGallery("Em breve.");
+    found.forEach((f, i) => addMedia("midias/" + encodeURIComponent(f.name), i));
+  })
+  .catch(() => emptyGallery("Não foi possível carregar a galeria."));
 
 viewer.onclick = e => e.target === viewer && viewer.close();
 viewer.onclose = () => viewer.replaceChildren();
@@ -271,8 +284,6 @@ document.querySelectorAll(".tab").forEach(tab => tab.onclick = () => {
   document.querySelectorAll(".tab").forEach(t => t.ariaSelected = t === tab);
   document.querySelectorAll(".content").forEach(c => c.hidden = c.id !== tab.dataset.tab);
 });
-
-if (!MEDIA.length) $("grid").replaceWith(element("p", "Em breve.", "empty"));
 
 const win = $("window");
 const bar = win.querySelector(".titlebar");
