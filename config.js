@@ -22,30 +22,26 @@ const CONFIG = {
     {
       "title": "hectares",
       "artist": "PARYLEAK",
-      "file": "assets/audio/cigarettes-out-the-window.mp3",
-      "cover": "assets/images/cigarettes-out-the-window.webp",
-      "color": "#e82d91"
+      "file": "assets/audio/PARYLEAK - hectares.m4a",
+      "cover": "assets/images/hectares.jpg",
     },
     {
       "title": "Sweater Weather",
       "artist": "The Neighbourhood",
       "file": "assets/audio/sweater-weather.mp3",
       "cover": "assets/images/sweater-weather.webp",
-      "color": "#6b6b73"
     },
     {
       "title": "D>E>A>T>H>M>E>T>A>L",
       "artist": "Panchiko",
       "file": "assets/audio/deathmetal.mp3",
       "cover": "assets/images/deathmetal.webp",
-      "color": "#2f97b5"
     },
     {
       "title": "BENADRYL ANGYL",
       "artist": "SEMATARY, SEMATARY ANVIL",
       "file": "assets/audio/benadryl-angyl.mp3",
       "cover": "assets/images/benadryl-angyl.webp",
-      "color": "#db3038"
     }
   ],
   "media": []
