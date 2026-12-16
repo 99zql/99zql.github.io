@@ -20,6 +20,12 @@ const CONFIG = {
   ],
   "tracks": [
     {
+      "title": "noir",
+      "artist": "yung exu",
+      "file": "assets/audio/yung exu _l_ - noir.m4a",
+      "cover": "assets/images/noir.jpg",
+    },
+    {
       "title": "hectares",
       "artist": "PARYLEAK",
       "file": "assets/audio/PARYLEAK - hectares.m4a",
@@ -28,8 +34,8 @@ const CONFIG = {
     {
       "title": "monte myoboku",
       "artist": "OrchidX℠",
-      "file": "assets/audio/OrchidX, prod.gustavo vitor hamada -",
-      "cover": "assets/images/deathmetal.webp",
+      "file": "assets/audio/OrchidX, prod.gustavo vitor hamada - monte myoboku.m4a",
+      "cover": "assets/images/monte_myoboku.jpg",
     },
     {
       "title": "edo tensei",
@@ -38,11 +44,11 @@ const CONFIG = {
       "cover": "assets/images/edo_tensei.jpg",
     },
     {
-      "title": "BENADRYL ANGYL",
-      "artist": "SEMATARY, SEMATARY ANVIL",
-      "file": "assets/audio/benadryl-angyl.mp3",
-      "cover": "assets/images/benadryl-angyl.webp",
-    }
+      "title": "noir",
+      "artist": "yung exu",
+      "file": "assets/audio/yung exu _l_ - noir.m4a",
+      "cover": "assets/images/noir.jpg",
+    },
   ],
   "media": []
 };
