@@ -52,13 +52,42 @@ function progress(ratio) {
   $("total").textContent = time(duration());
 }
 
+function paint(src) {
+  const image = new Image();
+  image.onload = () => {
+    if (tracks[index].cover !== src) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 16;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(image, 0, 0, 16, 16);
+    try {
+      const { data } = ctx.getImageData(0, 0, 16, 16);
+      const sum = [0, 0, 0];
+      let total = 0;
+      for (let p = 0; p < data.length; p += 4) {
+        const rgb = [data[p], data[p + 1], data[p + 2]];
+        const weight = (Math.max(...rgb) - Math.min(...rgb)) ** 2 + 1;
+        rgb.forEach((v, c) => sum[c] += v * weight);
+        total += weight;
+      }
+      const color = sum.map(v => v / total);
+      const light = color[0] * .299 + color[1] * .587 + color[2] * .114;
+      const dim = Math.min(1, 150 / light);
+      island.style.setProperty("--wave", `rgb(${color.map(v => Math.round(v * dim)).join(",")})`);
+    } catch {
+      island.style.setProperty("--wave", "#1d1d1f");
+    }
+  };
+  image.src = encodeURI(src);
+}
+
 function load(i, autoplay) {
   index = (i + tracks.length) % tracks.length;
-  const { title, artist, file, cover, color } = tracks[index];
+  const { title, artist, file, cover } = tracks[index];
   audio.src = encodeURI(file);
   $("song").textContent = title;
   $("artist").textContent = artist;
-  island.style.setProperty("--wave", color);
+  paint(cover);
   document.querySelectorAll(".cover").forEach(c => c.style.backgroundImage = `url("${encodeURI(cover)}")`);
   progress(0);
   if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title, artist, artwork: [{ src: encodeURI(cover) }] });
