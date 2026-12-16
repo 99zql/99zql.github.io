@@ -20,10 +20,10 @@ const CONFIG = {
   ],
   "tracks": [
     {
-      "title": "noir",
-      "artist": "yung exu",
-      "file": "assets/audio/yung exu _l_ - noir.m4a",
-      "cover": "assets/images/noir.jpg",
+      "title": "VIVA NÃO MAIS",
+      "artist": "Ryan C.",
+      "file": "assets/audio/FREDDIE DREDD, RYAN C - VIVA NÃO MAIS.m4a",
+      "cover": "assets/images/viva_nao_mais.jpg",
     },
     {
       "title": "hectares",
