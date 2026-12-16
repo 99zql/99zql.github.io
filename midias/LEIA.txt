@@ -1,0 +1,1 @@
+Coloque aqui suas fotos e videos e adicione os caminhos em "media" no config.js.
